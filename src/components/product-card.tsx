@@ -150,6 +150,12 @@ export function ProductCard({
             </span>
           ) : null}
 
+          {product.gift ? (
+            <span className="absolute bottom-3 left-3 max-w-[calc(100%-4rem)] rounded-full border border-[#f7da87]/40 bg-[#1c321d]/92 px-2.5 py-1 text-[10px] font-bold leading-tight text-[#ffe8a4] shadow-sm">
+              🎁 {product.gift}
+            </span>
+          ) : null}
+
           <button
             type="button"
             aria-label={isFavorite ? "Bỏ yêu thích" : "Yêu thích"}

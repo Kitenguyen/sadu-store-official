@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { LandingPage } from "./index";
-import { SITE_ORIGIN, withBasePath } from "../lib/site";
+import { SITE_ORIGIN, assetUrl, withBasePath } from "../lib/site";
 
 export const Route = createFileRoute("/egg")({
   head: () => {
@@ -17,7 +17,14 @@ export const Route = createFileRoute("/egg")({
         },
         { property: "og:url", content: canonical },
       ],
-      links: [{ rel: "canonical", href: canonical }],
+      links: [
+        { rel: "canonical", href: canonical },
+        {
+          rel: "preload",
+          as: "image",
+          href: assetUrl("/assets/optimized/trung-ga-thao-duoc-mobile.webp"),
+        },
+      ],
     };
   },
   component: EggLandingPage,

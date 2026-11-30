@@ -1,10 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
 
-import { Certifications } from "../components/certifications";
-import { FAQS, Faq } from "../components/faq";
-import { FarmStory } from "../components/farm-story";
-import { FeaturedProducts } from "../components/featured-products";
+import { FAQS } from "../lib/faqs";
 import {
   CartDrawer,
   CouponWidget,
@@ -12,23 +9,57 @@ import {
   SupportBubble,
   ZaloCheckoutHint,
 } from "../components/floating-widgets";
-import { IngredientsSection } from "../components/ingredients-section";
 import { MobileHero } from "../components/mobile-hero";
-import { ProductCategories } from "../components/product-categories";
-import { PromoBanner } from "../components/promo-banner";
-import { Reviews } from "../components/reviews";
-import { ScrollScrub, type ScrollScrubScene } from "../components/scroll-scrub/scroll-scrub";
+import { EggDesktopHero } from "../components/egg-desktop-hero";
+import { TeaGiftDesktopHero } from "../components/tea-gift-desktop-hero";
+import type { ScrollScrubScene } from "../components/scroll-scrub/scroll-scrub";
 import { SocialProofToast } from "../components/social-proof-toast";
-import { SiteFooter } from "../components/site-footer";
 import { SiteNav } from "../components/site-nav";
-import { SongLanhJourney } from "../components/song-lanh-journey";
 import { StructuredData } from "../components/StructuredData";
-import { WhyChooseUs } from "../components/why-choose-us";
 import { trackViewContent } from "../lib/analytics";
 import { CartProvider } from "../lib/cart-context";
 import { resolveMobileHeroVariant } from "../lib/mobile-hero-content";
 import { products } from "../lib/products";
 import { assetUrl, SITE_ORIGIN, SITE_URL } from "../lib/site";
+
+const Certifications = lazy(() =>
+  import("../components/certifications").then(({ Certifications: Component }) => ({ default: Component })),
+);
+const ScrollScrub = lazy(() =>
+  import("../components/scroll-scrub/scroll-scrub").then(({ ScrollScrub: Component }) => ({ default: Component })),
+);
+const Faq = lazy(() => import("../components/faq").then(({ Faq: Component }) => ({ default: Component })));
+const FarmStory = lazy(() =>
+  import("../components/farm-story").then(({ FarmStory: Component }) => ({ default: Component })),
+);
+const FeaturedProducts = lazy(() =>
+  import("../components/featured-products").then(({ FeaturedProducts: Component }) => ({ default: Component })),
+);
+const IngredientsSection = lazy(() =>
+  import("../components/ingredients-section").then(({ IngredientsSection: Component }) => ({ default: Component })),
+);
+const ProductCategories = lazy(() =>
+  import("../components/product-categories").then(({ ProductCategories: Component }) => ({ default: Component })),
+);
+const PromoBanner = lazy(() =>
+  import("../components/promo-banner").then(({ PromoBanner: Component }) => ({ default: Component })),
+);
+const Reviews = lazy(() =>
+  import("../components/reviews").then(({ Reviews: Component }) => ({ default: Component })),
+);
+const SiteFooter = lazy(() =>
+  import("../components/site-footer").then(({ SiteFooter: Component }) => ({ default: Component })),
+);
+const SongLanhJourney = lazy(() =>
+  import("../components/song-lanh-journey").then(({ SongLanhJourney: Component }) => ({ default: Component })),
+);
+const WhyChooseUs = lazy(() =>
+  import("../components/why-choose-us").then(({ WhyChooseUs: Component }) => ({ default: Component })),
+);
+
+function DeferredSection({ children }: { children: ReactNode }) {
+  return <Suspense fallback={<div aria-hidden="true" className="min-h-24 bg-[#120d09]" />}>{children}</Suspense>;
+}
 
 export const Route = createFileRoute("/")({
   validateSearch: (search: Record<string, unknown>) => ({
@@ -39,8 +70,7 @@ export const Route = createFileRoute("/")({
       {
         rel: "preload",
         as: "image",
-        href: assetUrl("/assets/iloveimg-compressed/img-hero.png"),
-        media: "(max-width: 767px)",
+        href: assetUrl("/assets/optimized/year-end-tea-gift.webp"),
       },
       {
         rel: "preload",
@@ -277,17 +307,17 @@ function DesktopSections({
     <>
       <TrustBadgesBar />
       <div className="relative">
-        <IngredientsSection />
-        <SongLanhJourney />
-        <PromoBanner />
-        <Certifications />
-        <ProductCategories />
-        <FeaturedProducts variant={variant} eggMode={eggMode} />
-        <WhyChooseUs />
-        <FarmStory />
-        <Reviews />
-        <Faq />
-        <SiteFooter />
+        <DeferredSection><PromoBanner teaGiftCampaign={!eggMode} /></DeferredSection>
+        <DeferredSection><IngredientsSection /></DeferredSection>
+        <DeferredSection><SongLanhJourney /></DeferredSection>
+        <DeferredSection><Certifications /></DeferredSection>
+        <DeferredSection><ProductCategories /></DeferredSection>
+        <DeferredSection><FeaturedProducts variant={variant} eggMode={eggMode} /></DeferredSection>
+        <DeferredSection><WhyChooseUs /></DeferredSection>
+        <DeferredSection><FarmStory /></DeferredSection>
+        <DeferredSection><Reviews /></DeferredSection>
+        <DeferredSection><Faq /></DeferredSection>
+        <DeferredSection><SiteFooter /></DeferredSection>
       </div>
     </>
   );
@@ -302,17 +332,18 @@ function MobileSections({
 }) {
   return (
     <div className="relative">
-      <SongLanhJourney />
-      <FeaturedProducts variant={variant} eggMode={eggMode} />
+      <DeferredSection><PromoBanner teaGiftCampaign={!eggMode} /></DeferredSection>
+      <DeferredSection><SongLanhJourney /></DeferredSection>
+      <DeferredSection><FeaturedProducts variant={variant} eggMode={eggMode} /></DeferredSection>
       <TrustBadgesBar />
-      <IngredientsSection />
-      <Certifications />
-      <ProductCategories />
-      <WhyChooseUs />
-      <FarmStory />
-      <Reviews />
-      <Faq />
-      <SiteFooter />
+      <DeferredSection><IngredientsSection /></DeferredSection>
+      <DeferredSection><Certifications /></DeferredSection>
+      <DeferredSection><ProductCategories /></DeferredSection>
+      <DeferredSection><WhyChooseUs /></DeferredSection>
+      <DeferredSection><FarmStory /></DeferredSection>
+      <DeferredSection><Reviews /></DeferredSection>
+      <DeferredSection><Faq /></DeferredSection>
+      <DeferredSection><SiteFooter /></DeferredSection>
     </div>
   );
 }
@@ -356,7 +387,15 @@ export function LandingPage({ hero, eggMode = false }: { hero?: string; eggMode?
             <MobileHero variant={mobileHeroVariant} />
           </div>
           <div className="hidden md:block">
-            <ScrollScrub scenes={SCENES} theme={THEME} />
+            {eggMode ? (
+              <EggDesktopHero />
+            ) : !hero ? (
+              <TeaGiftDesktopHero />
+            ) : (
+              <Suspense fallback={<div className="min-h-dvh bg-[#120d09]" />}>
+                <ScrollScrub scenes={SCENES} theme={THEME} />
+              </Suspense>
+            )}
           </div>
           {isMobileLayout ? (
             <MobileSections variant={mobileHeroVariant} eggMode={eggMode} />

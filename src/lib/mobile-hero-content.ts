@@ -25,6 +25,7 @@ export interface MobileHeroContent {
   imageAlt: string;
   imagePanelClass?: string;
   imageClass?: string;
+  imagePanelHeightClass?: string;
   collectionKicker: string;
   collectionTitle: string;
   collectionBody?: string;
@@ -33,19 +34,20 @@ export interface MobileHeroContent {
 
 export const MOBILE_HERO_CONTENT: Record<MobileHeroVariant, MobileHeroContent> = {
   default: {
-    badge: "SADU Store Official",
-    title: "Trà thảo dược từ vùng trồng VietGAP cho nhịp sống nhẹ và lành mỗi ngày.",
-    body: "Từ xạ đen, lá sen đến hoa cúc, SADU chọn kỹ nguyên liệu từ vùng trồng sạch để tạo nên những hộp trà tiện pha, dễ uống và hợp nếp sống hằng ngày.",
-    chips: ["Miễn phí ship từ 250K", "Đổi trả trong 7 ngày"],
-    primaryLabel: "Khám phá bộ sưu tập",
-    primaryHref: "#featured-collection",
-    secondaryLabel: "Xem ưu đãi hôm nay",
-    secondaryHref: "#promo-products",
-    footerTags: ["100% tự nhiên", "Đơn từ 250K", "Đổi trả 7 ngày"],
-    image: assetUrl("/assets/iloveimg-compressed/img-hero.png"),
-    imageAlt: "Bộ sưu tập trà thảo dược SADU trên nền lá trà xanh",
-    imagePanelClass: "bg-[linear-gradient(180deg,rgba(37,31,20,0.96),rgba(18,13,9,0.92))] p-4",
-    imageClass: "object-contain object-top",
+    badge: "Ưu đãi quà sức khỏe cuối năm",
+    title: "Mua 1kg trà SADU, tặng mật ong hoa bưởi 200g.",
+    body: "Chọn trà cà gai leo yêu thích và nhận ngay món quà thơm dịu dành cho gia đình. Ưu đãi áp dụng cho các sản phẩm 1kg có nhãn SALE.",
+    chips: ["Tặng mật ong 200g", "Áp dụng trà 1kg", "Số lượng có hạn"],
+    primaryLabel: "Chọn trà nhận quà",
+    primaryHref: "#promo-products",
+    secondaryLabel: "Xem thể lệ ưu đãi",
+    secondaryHref: "#gift-program",
+    footerTags: ["Quà sức khỏe", "Trà 1kg có SALE", "Giao hàng toàn quốc"],
+    image: assetUrl("/assets/optimized/year-end-tea-gift.webp"),
+    imageAlt: "Mua 1kg trà cà gai leo SADU tặng mật ong hoa bưởi 200g",
+    imagePanelClass: "bg-[#2a2013] p-0",
+    imageClass: "object-cover object-center",
+    imagePanelHeightClass: "h-[18rem] min-[390px]:h-[20.5rem] min-[430px]:h-[22rem]",
     collectionKicker: "Mate collection",
     collectionTitle: "Bộ sưu tập Trà Mate",
     collectionProductIds: [
@@ -67,7 +69,7 @@ export const MOBILE_HERO_CONTENT: Record<MobileHeroVariant, MobileHeroContent> =
     secondaryLabel: "Xem gói 1kg đang sale",
     secondaryHref: "#tra-ca-gai-leo-xa-den-1kg",
     footerTags: ["Dễ uống hằng ngày", "Vị đậm thanh mát", "Giao hàng toàn quốc"],
-    image: assetUrl("/assets/hero/ca-gai-leo-xa-den-mobile.png"),
+    image: assetUrl("/assets/optimized/ca-gai-leo-xa-den-mobile.webp"),
     imageAlt: "Trà cà gai leo xạ đen SADU trong giỏ mây giữa vườn cây",
     imagePanelClass: "bg-[linear-gradient(180deg,rgba(73,84,38,0.9),rgba(29,22,17,0.96))] p-3",
     imageClass: "object-contain object-center",
@@ -87,7 +89,7 @@ export const MOBILE_HERO_CONTENT: Record<MobileHeroVariant, MobileHeroContent> =
     secondaryLabel: "Xem gói 1kg đang sale",
     secondaryHref: "#tra-tui-loc-ca-gai-leo-1kg",
     footerTags: ["Thói quen uống lành", "Dễ duy trì mỗi ngày", "Ưu đãi đang áp dụng"],
-    image: assetUrl("/assets/hero/ca-gai-leo-mobile.webp"),
+    image: assetUrl("/assets/optimized/ca-gai-leo-mobile.webp"),
     imageAlt: "Khách hàng dùng trà cà gai leo SADU trong không gian sống thư thái",
     imagePanelClass: "bg-[linear-gradient(180deg,rgba(93,79,62,0.8),rgba(25,19,15,0.96))] p-2",
     imageClass: "object-contain object-center",
@@ -107,7 +109,7 @@ export const MOBILE_HERO_CONTENT: Record<MobileHeroVariant, MobileHeroContent> =
     secondaryLabel: "Xem combo 6 tặng 2",
     secondaryHref: "#combo-trung-ga-thao-duoc-6-tang-2-tia-to",
     footerTags: ["Trứng thơm ít tanh", "Bữa ăn ngon mỗi ngày", "Từ trang trại SADU"],
-    image: assetUrl("/assets/hero/trung-ga-thao-duoc-mobile.png"),
+    image: assetUrl("/assets/optimized/trung-ga-thao-duoc-mobile.webp"),
     imageAlt: "Trứng gà không kháng sinh SADU từ đàn gà ăn thảo dược",
     imagePanelClass: "bg-[#18381e] p-0",
     imageClass: "object-cover object-center",

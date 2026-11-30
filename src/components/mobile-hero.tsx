@@ -5,25 +5,20 @@ export function MobileHero({ variant = "default" }: { variant?: MobileHeroVarian
 
   return (
     <section className="relative overflow-hidden bg-[#120d09] pt-16">
-      <img
-        src={hero.image}
-        alt={hero.imageAlt}
-        aria-hidden="true"
-        className="absolute inset-0 h-full w-full scale-110 object-cover object-top opacity-24 blur-2xl"
-      />
       <div className="absolute inset-x-0 top-0 h-[28rem] bg-[linear-gradient(180deg,rgba(18,13,9,0.08),rgba(18,13,9,0.16)_24%,rgba(18,13,9,0.74)_72%,rgba(18,13,9,0.98)_100%)]" />
       <div className="absolute inset-x-0 top-0 h-[22rem] bg-[radial-gradient(circle_at_top,rgba(214,179,106,0.16),transparent_56%)]" />
 
       <div className="relative mx-auto max-w-[30rem] px-4 pb-4">
         <div className="relative overflow-hidden rounded-[30px] border border-white/8 bg-[rgba(23,16,12,0.82)] p-3 shadow-[0_35px_80px_-40px_rgba(0,0,0,0.82)]">
           <div
-            className={`relative h-[18.5rem] overflow-hidden rounded-[24px] border border-white/8 min-[390px]:h-[20.5rem] min-[430px]:h-[22rem] ${hero.imagePanelClass ?? "bg-[rgba(24,18,14,0.94)] p-4"}`}
+            className={`relative overflow-hidden rounded-[24px] border border-white/8 ${hero.imagePanelHeightClass ?? "h-[18.5rem] min-[390px]:h-[20.5rem] min-[430px]:h-[22rem]"} ${hero.imagePanelClass ?? "bg-[rgba(24,18,14,0.94)] p-4"}`}
           >
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(214,179,106,0.2),transparent_58%)]" />
             <img
               src={hero.image}
               alt={hero.imageAlt}
               fetchPriority="high"
+              decoding="async"
               className={`absolute inset-0 h-full w-full ${hero.imageClass ?? "object-contain object-center"}`}
             />
             <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(16,10,7,0.04),rgba(16,10,7,0.14)_48%,rgba(16,10,7,0.38)_100%)]" />
