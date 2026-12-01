@@ -38,6 +38,9 @@ const FeaturedProducts = lazy(() =>
 const IngredientsSection = lazy(() =>
   import("../components/ingredients-section").then(({ IngredientsSection: Component }) => ({ default: Component })),
 );
+const NhaLongDaoPromo = lazy(() =>
+  import("../components/nha-long-dao-film").then(({ NhaLongDaoPromo: Component }) => ({ default: Component })),
+);
 const ProductCategories = lazy(() =>
   import("../components/product-categories").then(({ ProductCategories: Component }) => ({ default: Component })),
 );
@@ -312,6 +315,7 @@ function DesktopSections({
         <DeferredSection><SongLanhJourney /></DeferredSection>
         <DeferredSection><Certifications /></DeferredSection>
         <DeferredSection><ProductCategories /></DeferredSection>
+        {!eggMode ? <DeferredSection><NhaLongDaoPromo /></DeferredSection> : null}
         <DeferredSection><FeaturedProducts variant={variant} eggMode={eggMode} /></DeferredSection>
         <DeferredSection><WhyChooseUs /></DeferredSection>
         <DeferredSection><FarmStory /></DeferredSection>
@@ -339,6 +343,7 @@ function MobileSections({
       <DeferredSection><IngredientsSection /></DeferredSection>
       <DeferredSection><Certifications /></DeferredSection>
       <DeferredSection><ProductCategories /></DeferredSection>
+      {!eggMode ? <DeferredSection><NhaLongDaoPromo /></DeferredSection> : null}
       <DeferredSection><WhyChooseUs /></DeferredSection>
       <DeferredSection><FarmStory /></DeferredSection>
       <DeferredSection><Reviews /></DeferredSection>

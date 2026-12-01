@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as EggRouteImport } from './routes/egg'
+import { Route as NhaLongDaoRouteImport } from './routes/nha-long-dao'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 
@@ -22,6 +23,11 @@ const IndexRoute = IndexRouteImport.update({
 const EggRoute = EggRouteImport.update({
   id: '/egg',
   path: '/egg',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NhaLongDaoRoute = NhaLongDaoRouteImport.update({
+  id: '/nha-long-dao',
+  path: '/nha-long-dao',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
@@ -38,12 +44,14 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/egg': typeof EggRoute
+  '/nha-long-dao': typeof NhaLongDaoRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/egg': typeof EggRoute
+  '/nha-long-dao': typeof NhaLongDaoRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
 }
@@ -51,20 +59,23 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/egg': typeof EggRoute
+  '/nha-long-dao': typeof NhaLongDaoRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/egg' | '/robots.txt' | '/sitemap.xml'
+  fullPaths: '/' | '/egg' | '/nha-long-dao' | '/robots.txt' | '/sitemap.xml'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/egg' | '/robots.txt' | '/sitemap.xml'
-  id: '__root__' | '/' | '/egg' | '/robots.txt' | '/sitemap.xml'
+  to: '/' | '/egg' | '/nha-long-dao' | '/robots.txt' | '/sitemap.xml'
+  id:
+    '__root__' | '/' | '/egg' | '/nha-long-dao' | '/robots.txt' | '/sitemap.xml'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   EggRoute: typeof EggRoute
+  NhaLongDaoRoute: typeof NhaLongDaoRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
 }
@@ -83,6 +94,13 @@ declare module '@tanstack/react-router' {
       path: '/egg'
       fullPath: '/egg'
       preLoaderRoute: typeof EggRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nha-long-dao': {
+      id: '/nha-long-dao'
+      path: '/nha-long-dao'
+      fullPath: '/nha-long-dao'
+      preLoaderRoute: typeof NhaLongDaoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/robots.txt': {
@@ -105,6 +123,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   EggRoute: EggRoute,
+  NhaLongDaoRoute: NhaLongDaoRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
 }
