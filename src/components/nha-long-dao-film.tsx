@@ -43,8 +43,40 @@ export function NhaLongDaoPromo() {
   );
 }
 
+export function NhaLongDaoEpisodes() {
+  return (
+    <section id="nha-long-dao" className="relative overflow-hidden bg-[#220608] px-5 py-14 text-[#fff7e8] md:px-10 md:py-22">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_18%,rgba(231,181,77,0.18),transparent_26%),radial-gradient(circle_at_82%_72%,rgba(86,23,19,0.56),transparent_32%)]" />
+      <div className="relative mx-auto max-w-[1240px]">
+        <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#ffe09a]">Phim Tết SADU · 10 tập</p>
+            <h2 className="mt-3 max-w-2xl text-3xl font-bold tracking-tight md:text-5xl">Nhà Lòng Đào — Tết này, nói thương thành lời.</h2>
+            <p className="mt-3 max-w-2xl text-sm leading-7 text-[#ffe8ce]/78 md:text-base">Chọn một tập để xem câu chuyện về những hộp trứng, những lời thương và bữa cơm đoàn viên.</p>
+          </div>
+          <a href={withBasePath("/nha-long-dao")} className="inline-flex min-h-11 items-center justify-center rounded-full border border-[#f6c75e]/45 bg-[#f6b81e] px-5 py-2.5 text-sm font-bold text-[#3b0808] transition hover:brightness-105">Xem trọn bộ</a>
+        </div>
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          {EPISODES.map((episode) => (
+            <a key={episode.id} href={`${withBasePath("/nha-long-dao")}?tap=${episode.id}`} className="group relative overflow-hidden rounded-2xl border border-white/12 bg-black/20 shadow-[0_20px_45px_-28px_rgba(0,0,0,0.9)]">
+              <img src={episode.poster} alt={`Nhà Lòng Đào ${episode.title}`} loading="lazy" className="aspect-[3/4] w-full object-cover transition duration-500 group-hover:scale-105" />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/38 to-transparent px-3 pb-3 pt-12">
+                <div className="flex items-center justify-between gap-2"><span className="text-sm font-bold">{episode.title}</span><span className="flex h-7 w-7 items-center justify-center rounded-full border border-white/55 bg-white/14 text-[11px]">▶</span></div>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function NhaLongDaoFilmPage() {
-  const [activeId, setActiveId] = useState("01");
+  const [activeId, setActiveId] = useState(() => {
+    if (typeof window === "undefined") return "01";
+    const requested = new URLSearchParams(window.location.search).get("tap");
+    return EPISODES.some((episode) => episode.id === requested) ? requested! : "01";
+  });
   const activeEpisode = EPISODES.find((episode) => episode.id === activeId) ?? EPISODES[0];
 
   return (
@@ -70,7 +102,7 @@ export function NhaLongDaoFilmPage() {
               {EPISODES.map((episode) => {
                 const active = episode.id === activeId;
                 return (
-                  <button key={episode.id} type="button" onClick={() => setActiveId(episode.id)} className={`group flex items-center gap-3 rounded-2xl p-2 text-left transition ${active ? "bg-[#d6a23d]/20 ring-1 ring-[#e7bd57]/42" : "hover:bg-white/7"}`}>
+                  <button key={episode.id} type="button" onClick={() => { setActiveId(episode.id); window.history.replaceState(null, "", `${withBasePath("/nha-long-dao")}?tap=${episode.id}`); }} className={`group flex items-center gap-3 rounded-2xl p-2 text-left transition ${active ? "bg-[#d6a23d]/20 ring-1 ring-[#e7bd57]/42" : "hover:bg-white/7"}`}>
                     <img src={episode.poster} alt="" loading="lazy" className="aspect-[9/12] w-12 rounded-lg object-cover" />
                     <span className="text-sm font-semibold text-[#fff7e8]">{episode.title}</span>
                   </button>
