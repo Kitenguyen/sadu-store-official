@@ -29,9 +29,14 @@ export function EggTetCampaign() {
               </div>
             ))}
           </div>
-          <a href="#featured-collection" className="mt-7 inline-flex min-h-12 items-center rounded-full bg-[#efbd4d] px-6 py-3 text-sm font-bold text-[#3a0c08] transition hover:brightness-105">
-            Chọn combo quà Tết
-          </a>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <a href="#featured-collection" className="inline-flex min-h-12 items-center rounded-full bg-[#efbd4d] px-6 py-3 text-sm font-bold text-[#3a0c08] transition hover:brightness-105">
+              Chọn combo quà Tết
+            </a>
+            <a href="#nha-long-dao" className="inline-flex min-h-12 items-center rounded-full border border-[#f5ce78]/40 bg-[#420b0c]/55 px-6 py-3 text-sm font-bold text-[#fff1d7] transition hover:bg-[#5a1112]">
+              Xem 10 tập phim
+            </a>
+          </div>
         </div>
 
         <div id="tet-film" className="relative overflow-hidden rounded-[28px] border border-[#f5ce78]/25 bg-black shadow-[0_35px_80px_-36px_rgba(0,0,0,0.9)]">

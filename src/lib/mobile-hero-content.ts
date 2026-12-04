@@ -107,7 +107,7 @@ export const MOBILE_HERO_CONTENT: Record<MobileHeroVariant, MobileHeroContent> =
     primaryLabel: "Chọn combo quà Tết",
     primaryHref: "#featured-collection",
     secondaryLabel: "Xem phim Tết",
-    secondaryHref: "#tet-film",
+    secondaryHref: "#nha-long-dao",
     footerTags: ["Quà lành đầu năm", "Bữa cơm sum vầy", "Từ trang trại SADU"],
     image: assetUrl("/assets/tet-egg/tet-hero-v2.png"),
     imageAlt: "Không gian Tết với trứng gà thảo dược SADU",
