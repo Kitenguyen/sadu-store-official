@@ -7,7 +7,7 @@ export function EggDesktopHero() {
   return (
     <section className="relative isolate min-h-[660px] overflow-hidden bg-[#260508] pb-16 pt-32 lg:pb-24 lg:pt-40">
       <img
-        src={assetUrl("/assets/tet-egg/tet-hero.png")}
+        src={assetUrl("/assets/tet-egg/tet-hero-v2.png")}
         alt="Không gian Tết với trứng gà thảo dược SADU"
         fetchPriority="high"
         decoding="async"

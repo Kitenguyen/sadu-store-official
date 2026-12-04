@@ -109,7 +109,7 @@ export const MOBILE_HERO_CONTENT: Record<MobileHeroVariant, MobileHeroContent> =
     secondaryLabel: "Xem phim Tết",
     secondaryHref: "#tet-film",
     footerTags: ["Quà lành đầu năm", "Bữa cơm sum vầy", "Từ trang trại SADU"],
-    image: assetUrl("/assets/tet-egg/tet-hero.png"),
+    image: assetUrl("/assets/tet-egg/tet-hero-v2.png"),
     imageAlt: "Không gian Tết với trứng gà thảo dược SADU",
     imagePanelClass: "bg-[#4b080b] p-0",
     imageClass: "object-cover object-center",
