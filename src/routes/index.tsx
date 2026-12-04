@@ -320,7 +320,7 @@ function DesktopSections({
         <DeferredSection><IngredientsSection /></DeferredSection>
         <DeferredSection><SongLanhJourney /></DeferredSection>
         <DeferredSection><Certifications /></DeferredSection>
-        <DeferredSection><ProductCategories /></DeferredSection>
+        <DeferredSection><ProductCategories eggMode={eggMode} /></DeferredSection>
         {eggMode ? <DeferredSection><NhaLongDaoEpisodes /></DeferredSection> : <DeferredSection><NhaLongDaoPromo /></DeferredSection>}
         <DeferredSection><FeaturedProducts variant={variant} eggMode={eggMode} /></DeferredSection>
         <DeferredSection><WhyChooseUs /></DeferredSection>
@@ -348,7 +348,7 @@ function MobileSections({
       <TrustBadgesBar />
       <DeferredSection><IngredientsSection /></DeferredSection>
       <DeferredSection><Certifications /></DeferredSection>
-      <DeferredSection><ProductCategories /></DeferredSection>
+      <DeferredSection><ProductCategories eggMode={eggMode} /></DeferredSection>
       {eggMode ? <DeferredSection><NhaLongDaoEpisodes /></DeferredSection> : <DeferredSection><NhaLongDaoPromo /></DeferredSection>}
       <DeferredSection><WhyChooseUs /></DeferredSection>
       <DeferredSection><FarmStory /></DeferredSection>

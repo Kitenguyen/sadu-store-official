@@ -9,6 +9,7 @@ import {
 } from "../lib/analytics";
 import { formatVnd } from "../lib/products";
 import { assetUrl } from "../lib/site";
+import { unlockTetFilm } from "../lib/tet-film-access";
 
 const CONTACT_PHONE = "0355532863";
 const ZALO_URL = `https://zalo.me/${CONTACT_PHONE}`;
@@ -311,6 +312,7 @@ function CheckoutModal() {
         body: JSON.stringify(payload),
       });
 
+      unlockTetFilm();
       setSubmitted(true);
     } catch (error) {
       setSubmitError("Không gửi được đơn hàng. Vui lòng thử lại.");

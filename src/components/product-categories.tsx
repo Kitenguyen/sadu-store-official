@@ -1,6 +1,7 @@
 import { categories } from "../lib/products";
+import { assetUrl } from "../lib/site";
 
-export function ProductCategories() {
+export function ProductCategories({ eggMode = false }: { eggMode?: boolean }) {
   return (
     <section
       id="categories"
@@ -21,14 +22,16 @@ export function ProductCategories() {
       </div>
 
       <div className="scrollbar-none -mx-5 flex gap-5 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0">
-        {categories.map((cat) => (
+        {categories.map((cat) => {
+          const image = eggMode && cat.id === "combo" ? assetUrl("/assets/tet-egg/tet-egg-carton-v3.png") : cat.image;
+          return (
           <a
             key={cat.id}
             href={cat.href}
             className="group relative aspect-[3/4] w-[62vw] shrink-0 overflow-hidden rounded-[22px] bg-[#222222] sm:w-[38vw] md:w-auto"
           >
             <img
-              src={cat.image}
+              src={image}
               alt={cat.name}
               className="absolute inset-0 h-full w-full object-cover opacity-80 transition-transform duration-700 ease-out group-hover:scale-110"
               loading="lazy"
@@ -53,7 +56,8 @@ export function ProductCategories() {
               </span>
             </div>
           </a>
-        ))}
+          );
+        })}
       </div>
     </section>
   );

@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { assetUrl, withBasePath } from "../lib/site";
+import { isTetFilmUnlocked, TET_FILM_UNLOCK_EVENT } from "../lib/tet-film-access";
 
 const EPISODES = Array.from({ length: 10 }, (_, index) => {
   const number = String(index + 1).padStart(2, "0");
@@ -44,6 +45,18 @@ export function NhaLongDaoPromo() {
 }
 
 export function NhaLongDaoEpisodes() {
+  const [hasAccess, setHasAccess] = useState(isTetFilmUnlocked);
+
+  useEffect(() => {
+    const syncAccess = () => setHasAccess(isTetFilmUnlocked());
+    window.addEventListener(TET_FILM_UNLOCK_EVENT, syncAccess);
+    window.addEventListener("storage", syncAccess);
+    return () => {
+      window.removeEventListener(TET_FILM_UNLOCK_EVENT, syncAccess);
+      window.removeEventListener("storage", syncAccess);
+    };
+  }, []);
+
   return (
     <section id="nha-long-dao" className="relative overflow-hidden bg-[#220608] px-5 py-14 text-[#fff7e8] md:px-10 md:py-22">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_18%,rgba(231,181,77,0.18),transparent_26%),radial-gradient(circle_at_82%_72%,rgba(86,23,19,0.56),transparent_32%)]" />
@@ -57,14 +70,19 @@ export function NhaLongDaoEpisodes() {
           <a href={withBasePath("/nha-long-dao")} className="inline-flex min-h-11 items-center justify-center rounded-full border border-[#f6c75e]/45 bg-[#f6b81e] px-5 py-2.5 text-sm font-bold text-[#3b0808] transition hover:brightness-105">Xem trọn bộ</a>
         </div>
         <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-          {EPISODES.map((episode) => (
-            <a key={episode.id} href={`${withBasePath("/nha-long-dao")}?tap=${episode.id}`} className="group relative overflow-hidden rounded-2xl border border-white/12 bg-black/20 shadow-[0_20px_45px_-28px_rgba(0,0,0,0.9)]">
-              <img src={episode.poster} alt={`Nhà Lòng Đào ${episode.title}`} loading="lazy" className="aspect-[3/4] w-full object-cover transition duration-500 group-hover:scale-105" />
+          {EPISODES.map((episode, index) => {
+            const locked = index >= 6 && !hasAccess;
+            const href = locked ? `${withBasePath("/egg")}#featured-collection` : `${withBasePath("/nha-long-dao")}?tap=${episode.id}`;
+            return (
+            <a key={episode.id} href={href} className="group relative overflow-hidden rounded-2xl border border-white/12 bg-black/20 shadow-[0_20px_45px_-28px_rgba(0,0,0,0.9)]">
+              <img src={episode.poster} alt={`Nhà Lòng Đào ${episode.title}`} loading="lazy" className={`aspect-[3/4] w-full object-cover transition duration-500 group-hover:scale-105 ${locked ? "opacity-45" : ""}`} />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/38 to-transparent px-3 pb-3 pt-12">
-                <div className="flex items-center justify-between gap-2"><span className="text-sm font-bold">{episode.title}</span><span className="flex h-7 w-7 items-center justify-center rounded-full border border-white/55 bg-white/14 text-[11px]">▶</span></div>
+                <div className="flex items-center justify-between gap-2"><span className="text-sm font-bold">{episode.title}</span><span className="flex h-7 w-7 items-center justify-center rounded-full border border-white/55 bg-white/14 text-[11px]">{locked ? "🔒" : "▶"}</span></div>
+                {locked ? <p className="mt-1 text-[10px] font-medium leading-4 text-[#ffe09a]">Đặt 1 đơn để mở ngay<br />hoặc chờ 25/12</p> : null}
               </div>
             </a>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
@@ -75,9 +93,21 @@ export function NhaLongDaoFilmPage() {
   const [activeId, setActiveId] = useState(() => {
     if (typeof window === "undefined") return "01";
     const requested = new URLSearchParams(window.location.search).get("tap");
-    return EPISODES.some((episode) => episode.id === requested) ? requested! : "01";
+    const requestedIsLocked = requested !== null && Number(requested) >= 7 && !isTetFilmUnlocked();
+    return !requestedIsLocked && EPISODES.some((episode) => episode.id === requested) ? requested! : "01";
   });
+  const [hasAccess, setHasAccess] = useState(isTetFilmUnlocked);
   const activeEpisode = EPISODES.find((episode) => episode.id === activeId) ?? EPISODES[0];
+
+  useEffect(() => {
+    const syncAccess = () => setHasAccess(isTetFilmUnlocked());
+    window.addEventListener(TET_FILM_UNLOCK_EVENT, syncAccess);
+    window.addEventListener("storage", syncAccess);
+    return () => {
+      window.removeEventListener(TET_FILM_UNLOCK_EVENT, syncAccess);
+      window.removeEventListener("storage", syncAccess);
+    };
+  }, []);
 
   return (
     <main className="min-h-dvh bg-[#110c08] pb-20 pt-24 text-[#fff7e8] md:pt-28">
@@ -99,16 +129,18 @@ export function NhaLongDaoFilmPage() {
           <aside className="rounded-[24px] border border-white/8 bg-white/4 p-3 md:p-4">
             <div className="mb-3 flex items-center justify-between"><h2 className="font-semibold">Danh sách tập</h2><span className="text-xs text-[#f1ce83]">10 tập</span></div>
             <div className="grid max-h-[62dvh] grid-cols-2 gap-2 overflow-y-auto pr-1 lg:grid-cols-1">
-              {EPISODES.map((episode) => {
+              {EPISODES.map((episode, index) => {
                 const active = episode.id === activeId;
+                const locked = index >= 6 && !hasAccess;
                 return (
-                  <button key={episode.id} type="button" onClick={() => { setActiveId(episode.id); window.history.replaceState(null, "", `${withBasePath("/nha-long-dao")}?tap=${episode.id}`); }} className={`group flex items-center gap-3 rounded-2xl p-2 text-left transition ${active ? "bg-[#d6a23d]/20 ring-1 ring-[#e7bd57]/42" : "hover:bg-white/7"}`}>
+                  <button key={episode.id} type="button" disabled={locked} onClick={() => { setActiveId(episode.id); window.history.replaceState(null, "", `${withBasePath("/nha-long-dao")}?tap=${episode.id}`); }} className={`group flex items-center gap-3 rounded-2xl p-2 text-left transition ${locked ? "cursor-not-allowed opacity-45" : active ? "bg-[#d6a23d]/20 ring-1 ring-[#e7bd57]/42" : "hover:bg-white/7"}`}>
                     <img src={episode.poster} alt="" loading="lazy" className="aspect-[9/12] w-12 rounded-lg object-cover" />
-                    <span className="text-sm font-semibold text-[#fff7e8]">{episode.title}</span>
+                    <span className="text-sm font-semibold text-[#fff7e8]">{episode.title}{locked ? " · 🔒" : ""}</span>
                   </button>
                 );
               })}
             </div>
+            {!hasAccess ? <a href={`${withBasePath("/egg")}#featured-collection`} className="mt-4 block rounded-2xl border border-[#f1ce83]/30 bg-[#e7bd57]/12 p-3 text-xs leading-5 text-[#ffe8b0] transition hover:bg-[#e7bd57]/20">Tập 7–10 sẽ tự mở ngày 25/12, hoặc mở ngay sau khi bạn đặt đơn thành công. → Đặt trứng Tết</a> : null}
           </aside>
         </div>
       </div>
