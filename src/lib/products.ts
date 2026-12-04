@@ -1,7 +1,7 @@
 import { SITE_ORIGIN, SITE_URL, assetUrl } from "./site";
 
 export type ProductCategory = "tra-mate" | "khuyen-mai" | "combo";
-export type ProductBadge = "SALE" | "NEW" | "BEST SELLER" | "COMBO";
+export type ProductBadge = "SALE" | "NEW" | "BEST SELLER" | "COMBO" | "QUÀ TẾT";
 export type ProductAvailability = "https://schema.org/InStock" | "https://schema.org/OutOfStock";
 
 export interface Product {
@@ -344,13 +344,13 @@ export const comboProducts: Product[] = [
     slug: "combo-trung-ga-thao-duoc-3-tang-1",
     name: "Combo 3 tặng 1 · Trứng gà thảo dược SADU",
     category: "combo",
-    image: productImage("/assets/products/combo-trung-ga-thao-duoc-sadu.jpg"),
-    images: [productImage("/assets/products/combo-trung-ga-thao-duoc-sadu.jpg")],
+    image: assetUrl("/assets/tet-egg/tet-egg-carton.png"),
+    images: [assetUrl("/assets/tet-egg/tet-egg-carton.png")],
     price: 358500,
     rating: 4.9,
     reviewCount: 86,
-    badge: "COMBO",
-    size: "Combo quà tặng",
+    badge: "QUÀ TẾT",
+    size: "Combo quà Tết",
     shortDescription: "Không kháng sinh • Thảo dược sạch • Cholesterol xấu thấp",
     description:
       "Trứng không kháng sinh, ăn thảo dược sạch, cholesterol xấu thấp, phù hợp khách cần thực phẩm sạch dùng hằng ngày.",
@@ -362,13 +362,13 @@ export const comboProducts: Product[] = [
     slug: "combo-trung-ga-thao-duoc-6-tang-2-tia-to",
     name: "Combo 6 tang 2 · Trung ga thao duoc SADU + 1 hop ca gai leo tia to 100g",
     category: "combo",
-    image: productImage("/assets/products/combo-trung-ga-thao-duoc-6-tang-2-tia-to.png"),
-    images: [productImage("/assets/products/combo-trung-ga-thao-duoc-6-tang-2-tia-to.png")],
+    image: assetUrl("/assets/tet-egg/tet-egg-gift-box.png"),
+    images: [assetUrl("/assets/tet-egg/tet-egg-gift-box.png")],
     price: 717000,
     rating: 4.9,
     reviewCount: 64,
-    badge: "COMBO",
-    size: "6 hop + qua tang",
+    badge: "QUÀ TẾT",
+    size: "6 hộp + quà tặng",
     shortDescription: "Khong khang sinh • Mua so luong lon • Tang 1 hop ca gai leo tia to 100g",
     description:
       "Combo cho gia dinh mua so luong lon, gom 6 hop trung ga thao duoc, duoc tang them 2 hop trung va kem 1 hop ca gai leo tia to 100g de tang gia tri chao ban.",

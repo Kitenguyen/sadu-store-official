@@ -41,6 +41,9 @@ const IngredientsSection = lazy(() =>
 const NhaLongDaoPromo = lazy(() =>
   import("../components/nha-long-dao-film").then(({ NhaLongDaoPromo: Component }) => ({ default: Component })),
 );
+const EggTetCampaign = lazy(() =>
+  import("../components/egg-tet-campaign").then(({ EggTetCampaign: Component }) => ({ default: Component })),
+);
 const ProductCategories = lazy(() =>
   import("../components/product-categories").then(({ ProductCategories: Component }) => ({ default: Component })),
 );
@@ -310,7 +313,7 @@ function DesktopSections({
     <>
       <TrustBadgesBar />
       <div className="relative">
-        <DeferredSection><PromoBanner teaGiftCampaign={!eggMode} /></DeferredSection>
+        {eggMode ? <DeferredSection><EggTetCampaign /></DeferredSection> : <DeferredSection><PromoBanner /></DeferredSection>}
         <DeferredSection><IngredientsSection /></DeferredSection>
         <DeferredSection><SongLanhJourney /></DeferredSection>
         <DeferredSection><Certifications /></DeferredSection>
@@ -336,7 +339,7 @@ function MobileSections({
 }) {
   return (
     <div className="relative">
-      <DeferredSection><PromoBanner teaGiftCampaign={!eggMode} /></DeferredSection>
+      {eggMode ? <DeferredSection><EggTetCampaign /></DeferredSection> : <DeferredSection><PromoBanner /></DeferredSection>}
       <DeferredSection><SongLanhJourney /></DeferredSection>
       <DeferredSection><FeaturedProducts variant={variant} eggMode={eggMode} /></DeferredSection>
       <TrustBadgesBar />
