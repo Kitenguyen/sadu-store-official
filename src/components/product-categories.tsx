@@ -23,7 +23,7 @@ export function ProductCategories({ eggMode = false }: { eggMode?: boolean }) {
 
       <div className="scrollbar-none -mx-5 flex gap-5 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0">
         {categories.map((cat) => {
-          const image = eggMode && cat.id === "combo" ? assetUrl("/assets/tet-egg/tet-egg-carton-v3.png") : cat.image;
+          const image = eggMode && cat.id === "combo" ? assetUrl("/assets/tet-egg/tet-egg-carton-v3.webp") : cat.image;
           return (
           <a
             key={cat.id}

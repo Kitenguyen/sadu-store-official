@@ -43,7 +43,7 @@ export function EggTetCampaign() {
           <video
             controls
             playsInline
-            preload="metadata"
+            preload="none"
             poster={assetUrl("/assets/tet-egg/film-frame-03.jpg")}
             className="aspect-[9/16] max-h-[600px] w-full bg-black object-contain"
           >

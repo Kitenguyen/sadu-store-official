@@ -22,7 +22,8 @@ export const Route = createFileRoute("/egg")({
         {
           rel: "preload",
           as: "image",
-          href: assetUrl("/assets/optimized/trung-ga-thao-duoc-mobile.webp"),
+          href: assetUrl("/assets/tet-egg/tet-hero-v2.webp"),
+          type: "image/webp",
         },
       ],
     };

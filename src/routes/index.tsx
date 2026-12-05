@@ -321,8 +321,8 @@ function DesktopSections({
         <DeferredSection><SongLanhJourney /></DeferredSection>
         <DeferredSection><Certifications /></DeferredSection>
         <DeferredSection><ProductCategories eggMode={eggMode} /></DeferredSection>
-        {eggMode ? <DeferredSection><NhaLongDaoEpisodes /></DeferredSection> : <DeferredSection><NhaLongDaoPromo /></DeferredSection>}
         <DeferredSection><FeaturedProducts variant={variant} eggMode={eggMode} /></DeferredSection>
+        {eggMode ? <DeferredSection><NhaLongDaoEpisodes /></DeferredSection> : <DeferredSection><NhaLongDaoPromo /></DeferredSection>}
         <DeferredSection><WhyChooseUs /></DeferredSection>
         <DeferredSection><FarmStory /></DeferredSection>
         <DeferredSection><Reviews /></DeferredSection>
@@ -345,11 +345,12 @@ function MobileSections({
       {eggMode ? <DeferredSection><EggTetCampaign /></DeferredSection> : <DeferredSection><PromoBanner /></DeferredSection>}
       <DeferredSection><SongLanhJourney /></DeferredSection>
       <DeferredSection><FeaturedProducts variant={variant} eggMode={eggMode} /></DeferredSection>
+      {eggMode ? <DeferredSection><NhaLongDaoEpisodes /></DeferredSection> : null}
       <TrustBadgesBar />
       <DeferredSection><IngredientsSection /></DeferredSection>
       <DeferredSection><Certifications /></DeferredSection>
       <DeferredSection><ProductCategories eggMode={eggMode} /></DeferredSection>
-      {eggMode ? <DeferredSection><NhaLongDaoEpisodes /></DeferredSection> : <DeferredSection><NhaLongDaoPromo /></DeferredSection>}
+      {!eggMode ? <DeferredSection><NhaLongDaoPromo /></DeferredSection> : null}
       <DeferredSection><WhyChooseUs /></DeferredSection>
       <DeferredSection><FarmStory /></DeferredSection>
       <DeferredSection><Reviews /></DeferredSection>

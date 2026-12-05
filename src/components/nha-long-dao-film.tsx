@@ -58,7 +58,7 @@ export function NhaLongDaoEpisodes() {
   }, []);
 
   return (
-    <section id="nha-long-dao" className="relative overflow-hidden bg-[#220608] px-5 py-14 text-[#fff7e8] md:px-10 md:py-22">
+    <section id="nha-long-dao" className="relative overflow-hidden bg-[#220608] px-5 py-10 text-[#fff7e8] md:px-10 md:py-22">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_18%,rgba(231,181,77,0.18),transparent_26%),radial-gradient(circle_at_82%_72%,rgba(86,23,19,0.56),transparent_32%)]" />
       <div className="relative mx-auto max-w-[1240px]">
         <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
@@ -69,12 +69,12 @@ export function NhaLongDaoEpisodes() {
           </div>
           <a href={withBasePath("/nha-long-dao")} className="inline-flex min-h-11 items-center justify-center rounded-full border border-[#f6c75e]/45 bg-[#f6b81e] px-5 py-2.5 text-sm font-bold text-[#3b0808] transition hover:brightness-105">Xem trọn bộ</a>
         </div>
-        <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        <div className="scrollbar-none -mx-5 mt-7 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 md:mx-0 md:mt-8 md:grid md:grid-cols-3 md:gap-3 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-5">
           {EPISODES.map((episode, index) => {
             const locked = index >= 6 && !hasAccess;
             const href = locked ? `${withBasePath("/egg")}#featured-collection` : `${withBasePath("/nha-long-dao")}?tap=${episode.id}`;
             return (
-            <a key={episode.id} href={href} className="group relative overflow-hidden rounded-2xl border border-white/12 bg-black/20 shadow-[0_20px_45px_-28px_rgba(0,0,0,0.9)]">
+            <a key={episode.id} href={href} className="group relative w-[43vw] max-w-[11rem] shrink-0 snap-start overflow-hidden rounded-2xl border border-white/12 bg-black/20 shadow-[0_20px_45px_-28px_rgba(0,0,0,0.9)] md:w-auto md:max-w-none md:shrink">
               <img src={episode.poster} alt={`Nhà Lòng Đào ${episode.title}`} loading="lazy" className={`aspect-[3/4] w-full object-cover transition duration-500 group-hover:scale-105 ${locked ? "opacity-45" : ""}`} />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/38 to-transparent px-3 pb-3 pt-12">
                 <div className="flex items-center justify-between gap-2"><span className="text-sm font-bold">{episode.title}</span><span className="flex h-7 w-7 items-center justify-center rounded-full border border-white/55 bg-white/14 text-[11px]">{locked ? "🔒" : "▶"}</span></div>
