@@ -11,7 +11,6 @@ import {
 } from "../components/floating-widgets";
 import { MobileHero } from "../components/mobile-hero";
 import { EggDesktopHero } from "../components/egg-desktop-hero";
-import { TeaGiftDesktopHero } from "../components/tea-gift-desktop-hero";
 import type { ScrollScrubScene } from "../components/scroll-scrub/scroll-scrub";
 import { SocialProofToast } from "../components/social-proof-toast";
 import { SiteNav } from "../components/site-nav";
@@ -79,7 +78,8 @@ export const Route = createFileRoute("/")({
       {
         rel: "preload",
         as: "image",
-        href: assetUrl("/assets/optimized/year-end-tea-gift.webp"),
+        href: assetUrl("/assets/iloveimg-compressed/img-hero.png"),
+        media: "(max-width: 767px)",
       },
       {
         rel: "preload",
@@ -401,8 +401,6 @@ export function LandingPage({ hero, eggMode = false }: { hero?: string; eggMode?
           <div className="hidden md:block">
             {eggMode ? (
               <EggDesktopHero />
-            ) : !hero ? (
-              <TeaGiftDesktopHero />
             ) : (
               <Suspense fallback={<div className="min-h-dvh bg-[#120d09]" />}>
                 <ScrollScrub scenes={SCENES} theme={THEME} />
