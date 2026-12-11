@@ -6,23 +6,30 @@ import { SITE_ORIGIN, assetUrl, withBasePath } from "../lib/site";
 export const Route = createFileRoute("/egg")({
   head: () => {
     const canonical = new URL(withBasePath("/egg"), SITE_ORIGIN).toString();
+    const ogImage = new URL(assetUrl("/assets/tet-egg/og_tet_egg_1200x630.jpg"), SITE_ORIGIN).toString();
 
     return {
       meta: [
-        { title: "Combo Trứng Gà Thảo Dược SADU" },
+        { title: "Quà Tết Trứng Gà SADU 2027 | Tết này, nói thương thành lời" },
         {
           name: "description",
           content:
-            "Combo trứng gà thảo dược SADU: ưu đãi mua combo, giao hàng toàn quốc và hỗ trợ đặt hàng nhanh.",
+            "Túi quà trứng gà SADU dành cho bố mẹ dịp Tết. Giao tận nhà trước Tết, số lượng giới hạn.",
         },
+        { property: "og:title", content: "Quà Tết Trứng Gà SADU 2027 | Tết này, nói thương thành lời" },
+        { property: "og:description", content: "Túi quà trứng gà SADU dành cho bố mẹ dịp Tết. Giao tận nhà trước Tết, số lượng giới hạn." },
+        { property: "og:image", content: ogImage },
+        { property: "og:image:width", content: "1200" },
+        { property: "og:image:height", content: "630" },
         { property: "og:url", content: canonical },
+        { name: "twitter:card", content: "summary_large_image" },
       ],
       links: [
         { rel: "canonical", href: canonical },
         {
           rel: "preload",
           as: "image",
-          href: assetUrl("/assets/tet-egg/tet-hero-v2.webp"),
+          href: assetUrl("/assets/tet-egg/tui-qua-tet-sadu-1200.webp"),
           type: "image/webp",
         },
       ],

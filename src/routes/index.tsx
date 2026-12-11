@@ -10,7 +10,7 @@ import {
   ZaloCheckoutHint,
 } from "../components/floating-widgets";
 import { MobileHero } from "../components/mobile-hero";
-import { EggDesktopHero } from "../components/egg-desktop-hero";
+import { EggTet2027Page } from "../components/egg-tet-2027-page";
 import type { ScrollScrubScene } from "../components/scroll-scrub/scroll-scrub";
 import { SocialProofToast } from "../components/social-proof-toast";
 import { SiteNav } from "../components/site-nav";
@@ -395,23 +395,11 @@ export function LandingPage({ hero, eggMode = false }: { hero?: string; eggMode?
         <StructuredData json={HOMEPAGE_SCHEMA} />
         <SiteNav />
         <main id="main-content">
-          <div className="md:hidden">
-            <MobileHero variant={mobileHeroVariant} />
-          </div>
-          <div className="hidden md:block">
-            {eggMode ? (
-              <EggDesktopHero />
-            ) : (
-              <Suspense fallback={<div className="min-h-dvh bg-[#120d09]" />}>
-                <ScrollScrub scenes={SCENES} theme={THEME} />
-              </Suspense>
-            )}
-          </div>
-          {isMobileLayout ? (
-            <MobileSections variant={mobileHeroVariant} eggMode={eggMode} />
-          ) : (
-            <DesktopSections variant={mobileHeroVariant} eggMode={eggMode} />
-          )}
+          {eggMode ? <EggTet2027Page /> : <>
+            <div className="md:hidden"><MobileHero variant={mobileHeroVariant} /></div>
+            <div className="hidden md:block"><Suspense fallback={<div className="min-h-dvh bg-[#120d09]" />}><ScrollScrub scenes={SCENES} theme={THEME} /></Suspense></div>
+            {isMobileLayout ? <MobileSections variant={mobileHeroVariant} /> : <DesktopSections variant={mobileHeroVariant} />}
+          </>}
         </main>
         <SocialProofToast variant={mobileHeroVariant} />
         <CartDrawer />
