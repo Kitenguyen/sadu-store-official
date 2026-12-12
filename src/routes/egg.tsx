@@ -1,6 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { LandingPage } from "./index";
+import { EggTet2027Page } from "../components/egg-tet-2027-page";
+import { CartDrawer, CouponWidget, MobilePurchaseBar, SupportBubble } from "../components/floating-widgets";
+import { SiteNav } from "../components/site-nav";
+import { SocialProofToast } from "../components/social-proof-toast";
+import { CartProvider } from "../lib/cart-context";
 import { SITE_ORIGIN, assetUrl, withBasePath } from "../lib/site";
 
 export const Route = createFileRoute("/egg")({
@@ -39,5 +43,17 @@ export const Route = createFileRoute("/egg")({
 });
 
 function EggLandingPage() {
-  return <LandingPage hero="trung-ga-thao-duoc" eggMode />;
+  return (
+    <CartProvider>
+      <div id="top" className="min-h-dvh bg-[#0b2518] text-[#FFF8EF]">
+        <SiteNav />
+        <main id="main-content"><EggTet2027Page /></main>
+        <SocialProofToast variant="trung-ga-thao-duoc" />
+        <CartDrawer />
+        <CouponWidget />
+        <SupportBubble />
+        <MobilePurchaseBar />
+      </div>
+    </CartProvider>
+  );
 }
