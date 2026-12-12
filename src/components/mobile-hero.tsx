@@ -16,6 +16,10 @@ export function MobileHero({ variant = "default" }: { variant?: MobileHeroVarian
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(214,179,106,0.2),transparent_58%)]" />
             <img
               src={hero.image}
+              srcSet={hero.imageSrcSet}
+              sizes={hero.imageSizes}
+              width={hero.imageWidth}
+              height={hero.imageHeight}
               alt={hero.imageAlt}
               fetchPriority="high"
               decoding="async"

@@ -29,8 +29,16 @@ export const Route = createFileRoute("/egg")({
         {
           rel: "preload",
           as: "image",
-          href: assetUrl("/assets/tet-egg/tui-qua-tet-sadu-1200.webp"),
+          href: assetUrl("/assets/tet-egg/tet-hero-v2-640.webp"),
           type: "image/webp",
+          media: "(max-width: 767px)",
+        },
+        {
+          rel: "preload",
+          as: "image",
+          href: assetUrl("/assets/tet-egg/tet-hero-v2.webp"),
+          type: "image/webp",
+          media: "(min-width: 768px)",
         },
       ],
     };

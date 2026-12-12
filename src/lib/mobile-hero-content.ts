@@ -23,6 +23,10 @@ export interface MobileHeroContent {
   footerTags: string[];
   image: string;
   imageAlt: string;
+  imageSrcSet?: string;
+  imageSizes?: string;
+  imageWidth?: number;
+  imageHeight?: number;
   imagePanelClass?: string;
   imageClass?: string;
   imagePanelHeightClass?: string;
@@ -110,6 +114,10 @@ export const MOBILE_HERO_CONTENT: Record<MobileHeroVariant, MobileHeroContent> =
     footerTags: ["Quà lành đầu năm", "Bữa cơm sum vầy", "Từ trang trại SADU"],
     image: assetUrl("/assets/tet-egg/tet-hero-v2.webp"),
     imageAlt: "Không gian Tết với trứng gà thảo dược SADU",
+    imageSrcSet: `${assetUrl("/assets/tet-egg/tet-hero-v2-640.webp")} 640w, ${assetUrl("/assets/tet-egg/tet-hero-v2.webp")} 1672w`,
+    imageSizes: "100vw",
+    imageWidth: 1672,
+    imageHeight: 941,
     imagePanelClass: "bg-[#4b080b] p-0",
     imageClass: "object-cover object-center",
     imagePanelHeightClass: "h-[17rem] min-[390px]:h-[19.5rem] min-[430px]:h-[21rem]",
