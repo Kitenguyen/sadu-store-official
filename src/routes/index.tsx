@@ -317,7 +317,7 @@ function DesktopSections({
       <TrustBadgesBar />
       <div className="relative">
         {eggMode ? <DeferredSection><EggTetCampaign /></DeferredSection> : <DeferredSection><PromoBanner /></DeferredSection>}
-        <DeferredSection><IngredientsSection /></DeferredSection>
+        <DeferredSection><IngredientsSection eggMode={eggMode} /></DeferredSection>
         <DeferredSection><SongLanhJourney /></DeferredSection>
         <DeferredSection><Certifications /></DeferredSection>
         <DeferredSection><ProductCategories eggMode={eggMode} /></DeferredSection>
@@ -347,7 +347,7 @@ function MobileSections({
       <DeferredSection><FeaturedProducts variant={variant} eggMode={eggMode} /></DeferredSection>
       {eggMode ? <DeferredSection><NhaLongDaoEpisodes /></DeferredSection> : null}
       <TrustBadgesBar />
-      <DeferredSection><IngredientsSection /></DeferredSection>
+      <DeferredSection><IngredientsSection eggMode={eggMode} /></DeferredSection>
       <DeferredSection><Certifications /></DeferredSection>
       <DeferredSection><ProductCategories eggMode={eggMode} /></DeferredSection>
       {!eggMode ? <DeferredSection><NhaLongDaoPromo /></DeferredSection> : null}

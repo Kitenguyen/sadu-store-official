@@ -45,9 +45,48 @@ const INGREDIENTS = [
   },
 ];
 
-export function IngredientsSection() {
+const EGG_INGREDIENTS = [
+  {
+    title: "Ngô vàng",
+    note: "Nguồn hạt được lựa chọn để bổ sung năng lượng trong khẩu phần ăn hằng ngày của đàn gà.",
+    image: assetUrl("/assets/tet-egg/feed/ngo-vang-tet.webp"),
+  },
+  {
+    title: "Cám gạo",
+    note: "Cám gạo được phối cùng các thành phần khác để khẩu phần gần gũi và cân đối hơn.",
+    image: assetUrl("/assets/tet-egg/feed/cam-gao-tet.webp"),
+  },
+  {
+    title: "Đậu tương",
+    note: "Đậu tương là một thành phần quen thuộc trong khẩu phần thức ăn cho gà.",
+    image: assetUrl("/assets/tet-egg/feed/dau-tuong-tet.webp"),
+  },
+  {
+    title: "Thảo mộc",
+    note: "Một số loại thảo mộc được phối trong khẩu phần, tạo nên câu chuyện chăn nuôi của SADU.",
+    image: assetUrl("/assets/tet-egg/feed/thao-moc-tet.webp"),
+  },
+];
+
+export function IngredientsSection({ eggMode = false }: { eggMode?: boolean }) {
   const [showAll, setShowAll] = useState(false);
-  const visibleIngredients = showAll ? INGREDIENTS : INGREDIENTS.slice(0, 4);
+  const items = eggMode ? EGG_INGREDIENTS : INGREDIENTS;
+  const visibleIngredients = showAll ? items : items.slice(0, 4);
+  const heading = eggMode
+    ? "Mỗi hộp trứng SADU bắt đầu từ khẩu phần được chuẩn bị cho đàn gà mỗi ngày."
+    : "Mỗi hộp trà SADU bắt đầu từ nguyên liệu sạch, được chọn kỹ để giữ hương thơm dịu và cảm giác dễ uống mỗi ngày.";
+  const intro = eggMode
+    ? "Từ ngô vàng, cám gạo và đậu tương đến các loại thảo mộc, từng nhóm nguyên liệu góp phần tạo nên khẩu phần quen thuộc cho đàn gà SADU."
+    : "Từ lá, hoa đến thảo mộc, từng thành phần đều được xử lý cẩn thận để khi pha lên vẫn tròn vị, thanh mùi và hợp nhịp uống hằng ngày của gia đình Việt.";
+  const processTitle = eggMode
+    ? "Từ nguyên liệu đến khẩu phần cho đàn gà, mỗi bước đều được chuẩn bị rõ ràng."
+    : "Từ độ xanh của lá đến mùi thơm trong tách trà, mọi thứ đều cần kiểm soát bằng mắt và bằng tay.";
+  const processText = eggMode
+    ? "Phần nguyên liệu giúp khách hiểu rõ hơn câu chuyện trứng SADU: khẩu phần có các nhóm nguyên liệu quen thuộc, được chuẩn bị theo từng công đoạn cho đàn gà."
+    : "Phần nguyên liệu giúp landing page kể rõ hơn câu chuyện sản phẩm: sạch, có chọn lọc và có chủ đích trong từng công thức trà túi lọc của SADU.";
+  const processSteps = eggMode
+    ? ["Chọn nhóm nguyên liệu", "Phối khẩu phần theo lứa", "Chăm sóc đàn gà mỗi ngày", "Thu gom và đóng gói trứng"]
+    : ["Hái chọn theo lứa", "Sấy giữ mùi tự nhiên", "Đóng gói rõ nguồn gốc", "Phù hợp nhịp uống hằng ngày"];
 
   return (
     <section
@@ -64,11 +103,11 @@ export function IngredientsSection() {
               Nguồn nguyên liệu
             </p>
             <h2 className="max-w-3xl text-[1.9rem] font-bold tracking-tight text-[#fff8ef] md:text-5xl">
-              Mỗi hộp trà SADU bắt đầu từ nguyên liệu sạch, được chọn kỹ để giữ hương thơm dịu và cảm giác dễ uống mỗi ngày.
+              {heading}
             </h2>
           </div>
           <ExpandableText
-            text="Từ lá, hoa đến thảo mộc, từng thành phần đều được xử lý cẩn thận để khi pha lên vẫn tròn vị, thanh mùi và hợp nhịp uống hằng ngày của gia đình Việt."
+            text={intro}
             previewLines={3}
             className="max-w-xl text-[13px] leading-6 text-[#f3e1ca]/70 md:text-base md:leading-7"
             buttonClassName="mt-2 text-[12px] font-semibold text-[#d6b36a] md:hidden"
@@ -79,25 +118,20 @@ export function IngredientsSection() {
           <div className="grid gap-4 lg:grid-cols-[1.1fr,0.9fr]">
             <div className="space-y-3">
               <p className="inline-flex rounded-full border border-[#d6b36a]/22 bg-[#d6b36a]/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#f0d5ae]">
-                Craftsmanship
+                {eggMode ? "Khẩu phần cho đàn gà" : "Craftsmanship"}
               </p>
               <h3 className="text-xl font-semibold text-[#fff8ef] md:text-3xl">
-                Từ độ xanh của lá đến mùi thơm trong tách trà, mọi thứ đều cần kiểm soát bằng mắt và bằng tay.
+                {processTitle}
               </h3>
               <ExpandableText
-                text="Phần nguyên liệu giúp landing page kể rõ hơn câu chuyện sản phẩm: sạch, có chọn lọc và có chủ đích trong từng công thức trà túi lọc của SADU."
+                text={processText}
                 previewLines={3}
                 className="max-w-2xl text-[13px] leading-6 text-[#f3e1ca]/72 md:text-base md:leading-7"
                 buttonClassName="mt-2 text-[12px] font-semibold text-[#d6b36a] md:hidden"
               />
             </div>
             <div className="grid grid-cols-2 gap-2.5 md:gap-4">
-              {[
-                "Hái chọn theo lứa",
-                "Sấy giữ mùi tự nhiên",
-                "Đóng gói rõ nguồn gốc",
-                "Phù hợp nhịp uống hằng ngày",
-              ].map((item) => (
+              {processSteps.map((item) => (
                 <div
                   key={item}
                   className="rounded-[18px] border border-white/8 bg-black/14 p-3 text-[12px] font-medium text-[#fff1df]/88 md:rounded-[22px] md:p-4 md:text-sm"
@@ -133,7 +167,7 @@ export function IngredientsSection() {
           ))}
         </div>
 
-        {INGREDIENTS.length > 4 ? (
+        {items.length > 4 ? (
           <div className="mt-4 flex justify-center md:hidden">
             <button
               type="button"
