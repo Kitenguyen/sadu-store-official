@@ -32,6 +32,8 @@ function badgeStyles(badge?: Product["badge"]) {
       return "bg-[#1E5B38] text-white";
     case "COMBO":
       return "bg-[#222222] text-white";
+    case "FREESHIP":
+      return "bg-[#1E5B38] text-white";
     default:
       return "bg-white/90 text-[#222222]";
   }

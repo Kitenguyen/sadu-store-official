@@ -124,8 +124,9 @@ export const MOBILE_HERO_CONTENT: Record<MobileHeroVariant, MobileHeroContent> =
     collectionKicker: "Bộ quà Tết trứng gà thảo dược",
     collectionTitle: "Combo Trứng Gà Thảo Dược cho mùa đoàn viên",
     collectionBody:
-      "Hai lựa chọn cho nhu cầu biếu tặng hoặc tích trữ bữa cơm gia đình: combo 3 tặng 1 và combo số lượng lớn có quà tặng kèm.",
+      "Chọn combo 2 hộp freeship cho gia đình, hoặc các gói quà Tết số lượng lớn để biếu tặng.",
     collectionProductIds: [
+      "combo-trung-ga-thao-duoc-2-freeship",
       "combo-trung-ga-thao-duoc-3-tang-1",
       "combo-trung-ga-thao-duoc-6-tang-2-tia-to",
     ],

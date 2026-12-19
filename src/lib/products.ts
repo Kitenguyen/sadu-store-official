@@ -1,7 +1,7 @@
 import { SITE_ORIGIN, SITE_URL, assetUrl } from "./site";
 
 export type ProductCategory = "tra-mate" | "khuyen-mai" | "combo";
-export type ProductBadge = "SALE" | "NEW" | "BEST SELLER" | "COMBO" | "QUÀ TẾT";
+export type ProductBadge = "SALE" | "NEW" | "BEST SELLER" | "COMBO" | "QUÀ TẾT" | "FREESHIP";
 export type ProductAvailability = "https://schema.org/InStock" | "https://schema.org/OutOfStock";
 
 export interface Product {
@@ -330,6 +330,25 @@ export const promotionProducts: Product[] = [
 ];
 
 export const comboProducts: Product[] = [
+  toProduct({
+    id: "combo-trung-ga-thao-duoc-2-freeship",
+    sku: "COMBO-TGTD-2-FS",
+    slug: "combo-trung-ga-thao-duoc-2-freeship",
+    name: "Combo 2 hộp · Trứng gà thảo dược SADU",
+    category: "combo",
+    image: assetUrl("/assets/tet-egg/tet-egg-carton-v3.webp"),
+    images: [assetUrl("/assets/tet-egg/tet-egg-carton-v3.webp")],
+    price: 179250,
+    rating: 4.9,
+    reviewCount: 0,
+    badge: "FREESHIP",
+    gift: "Freeship toàn quốc",
+    size: "2 hộp · 24 quả",
+    shortDescription: "2 hộp trứng gà SADU · Miễn phí giao hàng",
+    description:
+      "Combo 2 hộp trứng gà SADU, phù hợp cho bữa cơm gia đình và được miễn phí giao hàng toàn quốc.",
+    benefits: ["2 hộp trứng gà SADU", "Freeship toàn quốc", "Đặt hàng nhanh"],
+  }),
   toProduct({
     id: "combo-trung-ga-thao-duoc-3-tang-1",
     sku: "COMBO-TGTD-3T1",
