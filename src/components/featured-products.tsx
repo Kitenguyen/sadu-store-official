@@ -23,15 +23,24 @@ function SectionHeader({ kicker, title, body }: { kicker: string; title: string;
 
 function VolumeEggOffer() {
   return (
-    <article className="mt-6 overflow-hidden rounded-[24px] border border-[#d6b36a]/30 bg-[linear-gradient(135deg,#1e5b38,#123020)] p-5 text-white shadow-[0_24px_60px_-35px_rgba(0,0,0,0.82)] md:flex md:items-center md:justify-between md:gap-8 md:p-7">
-      <div>
+    <article className="mt-6 overflow-hidden rounded-[24px] border border-[#d6b36a]/30 bg-[linear-gradient(135deg,#1e5b38,#123020)] text-white shadow-[0_24px_60px_-35px_rgba(0,0,0,0.82)] md:grid md:grid-cols-[minmax(0,1fr)_260px] md:items-center">
+      <div className="p-5 md:p-7">
         <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#f6d48d]">Ưu đãi số lượng lớn</p>
-        <h3 className="mt-2 text-2xl font-bold">Từ 10 hộp trứng gà SADU</h3>
-        <p className="mt-2 max-w-2xl text-sm leading-6 text-white/78">Liên hệ trực tiếp để được tư vấn lịch giao và thỏa thuận giá theo số lượng đặt.</p>
+        <h3 className="mt-2 text-2xl font-bold">Combo cho doanh nghiệp</h3>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-white/78">Từ 10 hộp trứng gà SADU, liên hệ trực tiếp để được tư vấn lịch giao và thỏa thuận giá theo số lượng đặt.</p>
+        <a href="tel:+84355532863" className="mt-5 inline-flex min-h-12 shrink-0 items-center justify-center rounded-full bg-[#f6d48d] px-6 text-sm font-bold text-[#173426] transition hover:bg-[#ffe7b7]">
+          Gọi 0355 532 863
+        </a>
       </div>
-      <a href="tel:+84355532863" className="mt-5 inline-flex min-h-12 shrink-0 items-center justify-center rounded-full bg-[#f6d48d] px-6 text-sm font-bold text-[#173426] transition hover:bg-[#ffe7b7] md:mt-0">
-        Gọi 0355 532 863
-      </a>
+      <img
+        src={assetUrl("/assets/tet-egg/combo-doanh-nghiep-tet.webp")}
+        alt="Combo quà Tết trứng gà SADU dành cho doanh nghiệp"
+        width={900}
+        height={900}
+        loading="lazy"
+        decoding="async"
+        className="aspect-[4/3] h-full w-full object-cover object-center md:aspect-square"
+      />
     </article>
   );
 }
