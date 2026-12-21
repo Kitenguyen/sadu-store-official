@@ -5,6 +5,7 @@ import {
   trackApplyVoucher,
   trackContactClick,
   trackInitiateCheckout,
+  trackPurchase,
   trackViewCart,
 } from "../lib/analytics";
 import { formatVnd } from "../lib/products";
@@ -311,6 +312,9 @@ function CheckoutModal() {
         },
         body: JSON.stringify(payload),
       });
+
+      const orderId = `SADU-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+      trackPurchase(lines, grandTotal, orderId);
 
       unlockTetFilm();
       setSubmitted(true);

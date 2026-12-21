@@ -15,11 +15,14 @@ export function applySecurityHeaders(response: Response): Response {
   headers.set(
     'Content-Security-Policy',
     "default-src 'self'; " +
-      "script-src 'self' 'unsafe-inline'; " +
+      // Meta Pixel: fbevents.js + its per-pixel config are served from connect.facebook.net.
+      // Without this the pixel script is blocked and no PageView/Purchase reaches Meta.
+      "script-src 'self' 'unsafe-inline' https://connect.facebook.net; " +
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; " +
       "font-src 'self' https://fonts.gstatic.com; " +
       "img-src 'self' data: https:; media-src 'self' https:; " +
       "connect-src 'self' https:; " +
+      "frame-src 'self' https://www.facebook.com; " +
       "base-uri 'self'; form-action 'self'",
   );
   headers.set('Strict-Transport-Security', 'max-age=63072000; includeSubDomains; preload');

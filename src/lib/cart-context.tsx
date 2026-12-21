@@ -143,6 +143,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     const product = products.find((p) => p.id === productId);
     if (!product) return;
     trackSelectItem(product, quantity, "buy_now");
+    trackAddToCart(product, quantity, "buy_now");
     setLines((prev) => {
       const existing = prev.find((line) => line.product.id === productId);
       if (existing) {

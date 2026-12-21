@@ -372,8 +372,8 @@ export function LandingPage({ hero, eggMode = false }: { hero?: string; eggMode?
   const mobileHeroVariant = resolveMobileHeroVariant(hero);
 
   useEffect(() => {
-    trackViewContent();
-  }, []);
+    trackViewContent(eggMode ? "egg" : "store");
+  }, [eggMode]);
 
   useEffect(() => {
     const media = window.matchMedia("(max-width: 767px)");

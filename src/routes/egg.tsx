@@ -23,6 +23,10 @@ export const Route = createFileRoute("/egg")({
         { property: "og:image:height", content: "630" },
         { property: "og:url", content: canonical },
         { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: "Quà Tết Trứng Gà SADU 2027 | Tết này, nói thương thành lời" },
+        { name: "twitter:description", content: "Túi quà trứng gà SADU dành cho bố mẹ dịp Tết. Giao tận nhà trước Tết, số lượng giới hạn." },
+        { name: "twitter:image", content: ogImage },
+        { property: "og:image:alt", content: "Quà Tết trứng gà SADU 2027" },
       ],
       links: [
         { rel: "canonical", href: canonical },

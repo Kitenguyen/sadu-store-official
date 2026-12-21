@@ -1,6 +1,6 @@
 import type { Product } from "./products";
 
-type FbqArgs = [string, string, Record<string, unknown>?];
+type FbqArgs = [string, string, Record<string, unknown>?, Record<string, unknown>?];
 
 type AnalyticsLine = {
   product: Pick<Product, "id" | "sku" | "name" | "category" | "price">;
@@ -19,7 +19,13 @@ type FbqWindow = Window & {
   fbq?: (...args: FbqArgs) => void;
 };
 
-const STANDARD_EVENTS = new Set(["ViewContent", "AddToCart", "InitiateCheckout"]);
+const STANDARD_EVENTS = new Set([
+  "ViewContent",
+  "AddToCart",
+  "InitiateCheckout",
+  "Purchase",
+  "Contact",
+]);
 
 function getTrackingWindow(): FbqWindow | null {
   if (typeof window === "undefined") return null;
@@ -38,7 +44,13 @@ function pushDebugEvent(event: string, payload: Record<string, unknown>) {
 function sendToPixel(trackingWindow: FbqWindow, event: string, payload: Record<string, unknown>) {
   if (!trackingWindow.fbq) return;
   const method = STANDARD_EVENTS.has(event) ? "track" : "trackCustom";
-  trackingWindow.fbq(method, event, payload);
+  // `event_id` is not an event parameter: Meta reads it from the 4th argument (used for dedup).
+  const { event_id: eventId, ...params } = payload;
+  if (typeof eventId === "string" && eventId) {
+    trackingWindow.fbq(method, event, params, { eventID: eventId });
+    return;
+  }
+  trackingWindow.fbq(method, event, params);
 }
 
 function flushQueuedEvents(trackingWindow: FbqWindow) {
@@ -84,10 +96,10 @@ function toContents(lines: AnalyticsLine[]) {
   }));
 }
 
-export function trackViewContent() {
+export function trackViewContent(page: "store" | "egg" = "store") {
   trackEvent("ViewContent", {
-    content_name: "SADU Store Official",
-    content_category: "landing_page",
+    content_name: page === "egg" ? "Trứng gà SADU - Quà Tết 2027" : "SADU Store Official",
+    content_category: page === "egg" ? "trung-ga" : "landing_page",
     content_type: "product_group",
   });
 }
@@ -154,6 +166,23 @@ export function trackInitiateCheckout(lines: AnalyticsLine[], value: number) {
   });
 }
 
+/**
+ * Fired once when the order form is sent successfully (COD order request).
+ * This is the event Meta "Mua hàng" (Purchase) campaigns optimize for.
+ */
+export function trackPurchase(lines: AnalyticsLine[], value: number, orderId: string) {
+  trackEvent("Purchase", {
+    content_type: "product",
+    content_ids: lines.map((line) => line.product.sku),
+    contents: toContents(lines),
+    num_items: lines.reduce((sum, line) => sum + line.quantity, 0),
+    value,
+    currency: "VND",
+    order_id: orderId,
+    event_id: orderId,
+  });
+}
+
 export function trackApplyVoucher(code: string, discount: number, value: number) {
   trackEvent("ApplyVoucher", {
     voucher_code: code,
@@ -168,4 +197,6 @@ export function trackContactClick(channel: "phone" | "zalo", location: string) {
     channel,
     location,
   });
+  // Standard event so Meta can report/optimize on "Liên hệ" (phone + Zalo clicks).
+  trackEvent("Contact", { channel, location });
 }
