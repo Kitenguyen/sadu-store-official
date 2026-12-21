@@ -690,7 +690,7 @@ export function getProductSchema(product: Product) {
         "@type": "OfferShippingDetails",
         shippingRate: {
           "@type": "MonetaryAmount",
-          value: product.price >= 250000 ? "0" : "30000",
+          value: product.price >= 250000 || product.badge === "FREESHIP" ? "0" : "30000",
           currency: product.priceCurrency,
         },
         shippingDestination: {

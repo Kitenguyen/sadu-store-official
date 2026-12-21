@@ -115,7 +115,7 @@ function OrderSummaryPanel({
             {shipping === 0 ? "Miễn phí" : formatVnd(shipping)}
           </span>
         </div>
-        {subtotal > 0 && subtotal < 250000 ? (
+        {subtotal > 0 && shipping > 0 ? (
           <p className="text-xs text-[#b5502f]">
             Đơn hàng dưới 250.000đ đang được cộng 30.000đ phí giao hàng.
           </p>
@@ -185,7 +185,10 @@ function CheckoutModal() {
     [lines],
   );
   const mateGiftCount = mateCount >= 5 ? 2 : mateCount >= 3 ? 1 : 0;
-  const shipping = subtotal >= 250000 ? 0 : lines.length > 0 ? SHIPPING_FEE : 0;
+  // Combos sold as "Freeship" (badge FREESHIP) ship free whatever the order total is.
+  const hasFreeShipItem = lines.some((line) => line.product.badge === "FREESHIP");
+  const shipping =
+    subtotal >= 250000 || hasFreeShipItem ? 0 : lines.length > 0 ? SHIPPING_FEE : 0;
   const normalizedCouponCode = normalizeVoucherCode(couponCode);
   const voucherMatches = normalizedCouponCode === VOUCHER_CODE;
   const discount = couponApplied && voucherMatches ? VOUCHER_DISCOUNT : 0;
@@ -357,7 +360,9 @@ function CheckoutModal() {
                 Hoàn tất đơn hàng SADU
               </h2>
               <p className="mt-2 text-xs font-medium text-[#b5502f]">
-                Đơn dưới 250.000đ sẽ cộng thêm 30.000đ phí ship.
+                {hasFreeShipItem
+                  ? "Đơn có combo Freeship: miễn phí giao hàng."
+                  : "Đơn dưới 250.000đ sẽ cộng thêm 30.000đ phí ship."}
               </p>
               <p className="mt-2 max-w-lg text-sm leading-relaxed text-[#222222]/60">
                 Điền thông tin thanh toán.
@@ -376,7 +381,7 @@ function CheckoutModal() {
                 </div>
                 <p className="text-lg font-bold text-[#1E5B38]">{formatVnd(grandTotal)}</p>
               </div>
-              {subtotal > 0 && subtotal < 250000 ? (
+              {subtotal > 0 && shipping > 0 ? (
                 <p className="mt-3 text-xs text-[#b5502f]">
                   Đơn dưới 250.000đ đang cộng 30.000đ phí giao hàng.
                 </p>
@@ -746,7 +751,9 @@ export function CartDrawer() {
               Miễn phí vận chuyển cho đơn từ 250.000đ. Thanh toán sẽ mở form checkout chi tiết.
             </p>
             <p className="-mt-2 mb-4 text-xs font-medium text-[#b5502f]">
-              Đơn dưới 250.000đ sẽ cộng thêm 30.000đ phí ship.
+              {lines.some((line) => line.product.badge === "FREESHIP")
+                ? "Đơn có combo Freeship: miễn phí giao hàng."
+                : "Đơn dưới 250.000đ sẽ cộng thêm 30.000đ phí ship."}
             </p>
             <button
               type="button"
